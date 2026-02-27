@@ -117,6 +117,190 @@
         let timeLeft = 20 * 60;
         let violationCount = 0;
 
+        // Pilihan jawapan yang lebih sukar dengan pengganggu hampir sama
+        const hardOptions = {
+            1: {
+                A: "Menyediakan jadual aktiviti program dan mengenal pasti fasilitator yang sesuai",
+                B: "Penubuhan dan perlantikan Jawatankuasa Kerja dan jurulatih",
+                C: "Menyediakan kertas kerja dan mendapatkan kelulusan pihak pentadbiran",
+                D: "Menyelaras taklimat keselamatan dan menentukan peralatan yang diperlukan"
+            },
+            2: {
+                A: "Melaksanakan aktiviti kembara dan orienteering di kawasan komuniti",
+                B: "Melaksanakan gotong-royong dan kerja amal di tapak perkhemahan",
+                C: "Melaksanakan Khidmat Komuniti di kawasan setempat",
+                D: "Melaksanakan latihan kemahiran kepimpinan dan kerjasama di kawasan komuniti"
+            },
+            3: {
+                A: "meletakkannya di atas riba dan mengelap tangan sebelum makan",
+                B: "meletakkannya di atas meja dan melipat kemas sebelum digunakan",
+                C: "meletakkannya di atas riba dan mengesat bibir selepas minum",
+                D: "menutup mulut semasa membuang sisa makanan"
+            },
+            4: {
+                A: "Mendapatkan kelulusan & sokongan teknikal daripada pihak luar",
+                B: "Mendapatkan kelulusan & pembiayaan",
+                C: "Mendapatkan kelulusan & pengesahan kurikulum program",
+                D: "Mendapatkan kelulusan & penilaian prestasi peserta program"
+            },
+            5: {
+                A: "Jadual aktiviti, refleksi peserta & anggaran kos",
+                B: "Jadual aktiviti, objektif & anggaran kos",
+                C: "Jadual aktiviti, objektif & laporan pencapaian program",
+                D: "Jadual aktiviti, penilaian peserta & senarai jawatankuasa"
+            },
+            6: {
+                A: "Mengenal pasti & menilai prestasi keselamatan peserta",
+                B: "Mengenal pasti & kurangkan risiko",
+                C: "Mengenal pasti & mendokumentasikan insiden yang berlaku",
+                D: "Mengenal pasti & menyediakan laporan pasca aktiviti"
+            },
+            7: {
+                A: "Analisis risiko & laporan keselamatan pasca program",
+                B: "Analisis risiko & pelan kecemasan",
+                C: "Analisis risiko & penilaian prestasi jurulatih",
+                D: "Analisis risiko & penyeliaan aktiviti harian peserta"
+            },
+            8: {
+                A: "Semua peserta & ibu bapa atau penjaga",
+                B: "Semua peserta & jurulatih sahaja",
+                C: "Semua peserta & pengurusan",
+                D: "Semua peserta & pihak komuniti setempat"
+            },
+            9: {
+                A: "Prosedur keselamatan dan kawalan risiko",
+                B: "Tatatertib dan kod etika peserta",
+                C: "Pengurusan masa dan jadual aktiviti",
+                D: "Pentaksiran pencapaian akademik peserta"
+            },
+            10: {
+                A: "Memastikan tapak strategik & mudah diakses oleh pengangkutan awam",
+                B: "Memastikan tapak sesuai & selamat",
+                C: "Memastikan tapak luas & mempunyai kemudahan asas yang mencukupi",
+                D: "Memastikan tapak berdekatan & menjimatkan kos pengurusan"
+            },
+            11: {
+                A: "Projek individu dengan bimbingan fasilitator kumpulan",
+                B: "Projek berkumpulan",
+                C: "Pembentangan kumpulan berdasarkan kajian teori",
+                D: "Perbincangan berkumpulan secara atas talian"
+            },
+            12: {
+                A: "Kejujuran & amanah",
+                B: "Kejujuran & daya saing yang tinggi",
+                C: "Keberanian & keyakinan diri dalam membuat keputusan",
+                D: "Kerjasama & kebebasan bertindak secara individu"
+            },
+            13: {
+                A: "Kognitif, Afektif, Psikomotor",
+                B: "Kognitif, Afektif, Sosial",
+                C: "Kognitif, Psikomotor, Spiritual",
+                D: "Afektif, Psikomotor, Sosial"
+            },
+            14: {
+                A: "Mengenal pasti kelemahan peserta & menilai prestasi jurulatih",
+                B: "Mengenal pasti pengajaran & peningkatan diri",
+                C: "Mengenal pasti pengajaran & menggantikan penilaian sumatif",
+                D: "Mengenal pasti pencapaian & menyediakan laporan akhir program"
+            },
+            15: {
+                A: "Membuat perancangan perlaksanaan program bersama Penyelaras",
+                B: "Membuat perancangan perlaksanaan program bersama Pengarah dan pentadbiran",
+                C: "Membuat perancangan perlaksanaan program bersama jurulatih dan fasilitator",
+                D: "Membuat perancangan perlaksanaan program bersama semua peserta yang terlibat"
+            },
+            16: {
+                A: "Memastikan kelancaran & kepatuhan terhadap peraturan program",
+                B: "Memastikan kelancaran & pemahaman program",
+                C: "Memastikan kelancaran & penilaian prestasi peserta secara berterusan",
+                D: "Memastikan kelancaran & penyelarasan logistik program secara menyeluruh"
+            },
+            17: {
+                A: "Kos penginapan dan sewaan kemudahan tapak",
+                B: "Kos makanan dan penyediaan menu harian peserta",
+                C: "Kos aktiviti, peralatan dan bahan program",
+                D: "Kos elaun dan perbelanjaan peribadi peserta"
+            },
+            18: {
+                A: "Komunikasi jelas & buat keputusan tepat",
+                B: "Komunikasi jelas & mendominasi keputusan kumpulan",
+                C: "Komunikasi jelas & mengikut arahan tanpa persoalan",
+                D: "Komunikasi jelas & melaksanakan tugas secara bersendirian"
+            },
+            19: {
+                A: "Masa terhad & kewangan terhad",
+                B: "Masa terhad & kekurangan tenaga pengajar yang berkelayakan",
+                C: "Masa terhad & kesukaran mendapatkan kelulusan pentadbiran",
+                D: "Masa terhad & lokasi perkhemahan yang tidak strategik"
+            },
+            20: {
+                A: "Kaji selidik & sesi bengkel",
+                B: "Kaji selidik & laporan prestasi akademik peserta",
+                C: "Kaji selidik & penilaian peperiksaan bertulis",
+                D: "Kaji selidik & analisis keputusan pencapaian akademik peserta"
+            },
+            21: {
+                A: "Akauntabiliti profesional dan kemahiran komunikasi sebagai bakal guru",
+                B: "Akauntabiliti profesional dan tanggungjawab sosial sebagai bakal guru",
+                C: "Akauntabiliti profesional dan kemahiran kepimpinan sebagai bakal guru",
+                D: "Akauntabiliti profesional dan semangat kesukarelawanan sebagai bakal guru"
+            },
+            22: {
+                A: "Keyakinan, kemahiran & pencapaian",
+                B: "Keyakinan, kemahiran & kehadiran dalam setiap aktiviti",
+                C: "Keyakinan, pengetahuan & pencapaian akademik",
+                D: "Kemahiran, pencapaian & penilaian rakan sebaya"
+            },
+            23: {
+                A: "Keberkesanan program terjejas dan objektif tidak tercapai sepenuhnya",
+                B: "Kelulusan program terjejas dan pembiayaan tidak dapat diperoleh",
+                C: "Keselamatan peserta terjejas",
+                D: "Kelancaran program terjejas dan jadual aktiviti tidak dapat dipatuhi"
+            },
+            24: {
+                A: "Sikap & motivasi",
+                B: "Sikap & kemahiran praktikal",
+                C: "Sikap & pengetahuan teori",
+                D: "Motivasi & kemahiran berkomunikasi"
+            },
+            25: {
+                A: "Kemahiran & kebolehan pelaksanaan aktiviti",
+                B: "Kemahiran & kebolehan pemahaman teori aktiviti",
+                C: "Kemahiran & kebolehan perancangan aktiviti",
+                D: "Kemahiran & kebolehan penilaian kendiri peserta"
+            },
+            26: {
+                A: "Gambar, video & nota ringkas",
+                B: "Gambar, video & laporan analisis lengkap",
+                C: "Gambar, video & borang penilaian bertulis",
+                D: "Gambar, video & minit mesyuarat rasmi"
+            },
+            27: {
+                A: "Penilaian & refleksi",
+                B: "Penilaian & penulisan laporan rasmi program",
+                C: "Penilaian & pembentangan keputusan kepada pensyarah",
+                D: "Refleksi & penyediaan dokumentasi lengkap program"
+            },
+            28: {
+                A: "taraf, keutamaan dan jawatan seseorang tetamu jemputan",
+                B: "taraf, kekananan dan sumbangan seseorang tetamu jemputan",
+                C: "taraf, keutamaan dan kekananan seseorang tetamu jemputan",
+                D: "keutamaan, kekananan dan senioriti seseorang tetamu jemputan"
+            },
+            29: {
+                A: "Berkongsi idea & kerjasama",
+                B: "Berkongsi idea & bersaing secara sihat",
+                C: "Berkongsi pengalaman & menyelesaikan konflik sesama peserta",
+                D: "Berkongsi maklumat & menilai prestasi rakan sekumpulan"
+            },
+            30: {
+                A: "Membangunkan potensi guru & sahsiah cemerlang",
+                B: "Membangunkan potensi guru & kemahiran akademik cemerlang",
+                C: "Membangunkan potensi guru & kecergasan fizikal yang optimum",
+                D: "Membangunkan potensi guru & kemahiran teknikal profesional"
+            }
+        };
+
         const views = {
             login: document.getElementById('view-login'),
             rules: document.getElementById('view-rules'),
@@ -163,7 +347,13 @@
                 .then(res => res.json())
                 .then(data => {
                     showLoader(false);
-                    questions = data;
+                    // Gantikan pilihan jawapan dengan versi lebih sukar
+                    questions = data.map(q => {
+                        if (hardOptions[q.id]) {
+                            q.options = hardOptions[q.id];
+                        }
+                        return q;
+                    });
                     if (questions.length > 0) showView('rules');
                     else Swal.fire('Ralat', 'Tiada soalan ditemui', 'warning');
                 });
