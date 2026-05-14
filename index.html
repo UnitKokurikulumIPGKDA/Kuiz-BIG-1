@@ -114,7 +114,7 @@
         let userAnswers = {};
         let currentQIndex = 0;
         let timerInterval;
-        let timeLeft = 20 * 60;
+        let timeLeft = 30 * 60;
         let violationCount = 0;
 
         const views = {
@@ -158,7 +158,7 @@
         }
 
         function loadQuestions() {
-            showLoader(true, "Memuat turun Bank Soalan...");
+            showLoader(true, "Tunggu Sat Memuat turun Bank Soalan...");
             fetch(`${API_URL}?action=getQuestions`)
                 .then(res => res.json())
                 .then(data => {
